@@ -182,95 +182,131 @@ Context (utils/context.py)                # contextvars 기반 스레드-로컬 
 - `tools/` — 디렉토리만 존재(소스 없음), 해당 없음
 - 원본 영어 docstring/라이선스 헤더는 **삭제하지 않고** 한국어 주석을 위/옆에 추가한다.
 
-## 작업 우선순위 (3 → 2 → 1 합의)
+## 작업 우선순위 (3 → 2 → 1 합의) — **전체 완료**
 
-1. **(#3, 진행 중)** 프로젝트별 CLAUDE.md 정비 — 본 파일
-2. **(#2, 다음)** `engine/` 우선 주석 — inference_executor → block_manager → scheduler → sequence → llm_engine → model_runner → distributed_manager
-3. **(#1, 이후)** 핵심 패키지 전체 — `models/layers/` → `models/` → `sampling/` → `utils/` → 루트(config/llm/...)
+1. **(#3, ✅ 완료)** 프로젝트별 CLAUDE.md 정비 — 본 파일
+2. **(#2, ✅ 완료)** `engine/` 우선 주석 — inference_executor → block_manager → scheduler → sequence → llm_engine → model_runner → distributed_manager
+3. **(#1, ✅ 완료)** 핵심 패키지 전체 — `models/layers/` → `models/` → `sampling/` → `utils/` → 루트(config/llm/...) → `tests/` → `examples/`
 
 ## 주석 작업 진행 현황
 
 범례: ⬜ 미착수 / 🟨 진행 중 / ✅ 완료
 
-### engine/ (8 files, 2,948행) — #2 대상
+**전체 30,916행 / 100% 완료 (2026-06-23)**
 
-| 파일 | 라인 | 상태 |
-|------|------|------|
-| `engine/inference_executor.py` | 943 | ⬜ |
-| `engine/block_manager.py` | 450 | ⬜ |
-| `engine/llm_engine.py` | 367 | ⬜ |
-| `engine/sequence.py` | 365 | ⬜ |
-| `engine/scheduler.py` | 293 | ⬜ |
-| `engine/model_runner.py` | 266 | ⬜ |
-| `engine/distributed_manager.py` | 230 | ⬜ |
-| `engine/__init__.py` | 34 | ⬜ |
+### engine/ (8 files) — ✅ 전체 완료
 
-### models/layers/ (11 files, 2,943행) — #1 대상
+| 파일 | 원본 행 | 완료 후 행 | 상태 |
+|------|--------|-----------|------|
+| `engine/inference_executor.py` | 943 | 1,545 | ✅ |
+| `engine/block_manager.py` | 450 | 814 | ✅ |
+| `engine/llm_engine.py` | 367 | 729 | ✅ |
+| `engine/sequence.py` | 365 | 791 | ✅ |
+| `engine/scheduler.py` | 293 | 822 | ✅ |
+| `engine/model_runner.py` | 266 | 630 | ✅ |
+| `engine/distributed_manager.py` | 230 | 580 | ✅ |
+| `engine/__init__.py` | 34 | 98 | ✅ |
 
-| 파일 | 라인 | 상태 |
-|------|------|------|
-| `models/layers/attention_backend.py` | 850 | ⬜ |
-| `models/layers/attention.py` | 597 | ⬜ |
-| `models/layers/linear.py` | 319 | ⬜ |
-| `models/layers/rotary_embedding.py` | 242 | ⬜ |
-| `models/layers/embed_head.py` | 231 | ⬜ |
-| `models/layers/page_attention.py` | 155 | ⬜ |
-| `models/layers/attention_gather.py` | 144 | ⬜ |
-| `models/layers/layernorm.py` | 130 | ⬜ |
-| `models/layers/npu_flash_attention.py` | 123 | ⬜ |
-| `models/layers/activation.py` | 96 | ⬜ |
-| `models/layers/__init__.py` | 56 | ⬜ |
+### models/layers/ (11 files) — ✅ 전체 완료
 
-### models/ (8 files, 1,376행) — #1 대상
+| 파일 | 원본 행 | 완료 후 행 | 상태 |
+|------|--------|-----------|------|
+| `models/layers/attention_backend.py` | 850 | 1,491 | ✅ |
+| `models/layers/attention.py` | 597 | 1,098 | ✅ |
+| `models/layers/linear.py` | 319 | 632 | ✅ |
+| `models/layers/rotary_embedding.py` | 242 | 425 | ✅ |
+| `models/layers/embed_head.py` | 231 | 425 | ✅ |
+| `models/layers/page_attention.py` | 155 | 320 | ✅ |
+| `models/layers/attention_gather.py` | 144 | 287 | ✅ |
+| `models/layers/layernorm.py` | 130 | 280 | ✅ |
+| `models/layers/npu_flash_attention.py` | 123 | 268 | ✅ |
+| `models/layers/activation.py` | 96 | 184 | ✅ |
+| `models/layers/__init__.py` | 56 | 120 | ✅ |
 
-| 파일 | 라인 | 상태 |
-|------|------|------|
-| `models/qwen_base.py` | 387 | ⬜ |
-| `models/opt.py` | 343 | ⬜ |
-| `models/gpt2.py` | 257 | ⬜ |
-| `models/manager.py` | 242 | ⬜ |
-| `models/registry.py` | 52 | ⬜ |
-| `models/qwen3.py` | 40 | ⬜ |
-| `models/qwen2.py` | 40 | ⬜ |
-| `models/__init__.py` | 15 | ⬜ |
+### models/ (8 files) — ✅ 전체 완료
 
-### sampling/ (5 files, 837행) — #1 대상
+| 파일 | 원본 행 | 완료 후 행 | 상태 |
+|------|--------|-----------|------|
+| `models/qwen_base.py` | 387 | 994 | ✅ |
+| `models/opt.py` | 343 | 821 | ✅ |
+| `models/gpt2.py` | 257 | 735 | ✅ |
+| `models/manager.py` | 242 | 555 | ✅ |
+| `models/registry.py` | 52 | 169 | ✅ |
+| `models/qwen3.py` | 40 | 158 | ✅ |
+| `models/qwen2.py` | 40 | 146 | ✅ |
+| `models/__init__.py` | 15 | 56 | ✅ |
 
-| 파일 | 라인 | 상태 |
-|------|------|------|
-| `sampling/functional.py` | 437 | ⬜ |
-| `sampling/mirostat.py` | 185 | ⬜ |
-| `sampling/sampler.py` | 134 | ⬜ |
-| `sampling/config.py` | 53 | ⬜ |
-| `sampling/__init__.py` | — | ⬜ |
+### sampling/ (6 files) — ✅ 전체 완료
 
-### utils/ (7 files, 1,076행) — #1 대상
+| 파일 | 원본 행 | 완료 후 행 | 상태 |
+|------|--------|-----------|------|
+| `sampling/functional.py` | 437 | 933 | ✅ |
+| `sampling/mirostat.py` | 185 | 491 | ✅ |
+| `sampling/sampler.py` | 134 | 330 | ✅ |
+| `sampling/config.py` | 53 | 198 | ✅ |
+| `sampling/__init__.py` | 28 | 104 | ✅ |
+| `sampling_params.py` | 67 | 196 | ✅ |
 
-| 파일 | 라인 | 상태 |
-|------|------|------|
-| `utils/device.py` | 341 | ⬜ |
-| `utils/logger_utils.py` | 256 | ⬜ |
-| `utils/loader.py` | 239 | ⬜ |
-| `utils/context.py` | 143 | ⬜ |
-| `utils/example_utils.py` | 53 | ⬜ |
-| `utils/random_utils.py` | 43 | ⬜ |
-| `utils/__init__.py` | — | ⬜ |
+### utils/ (7 files) — ✅ 전체 완료
 
-### 루트 (4 files, 534행) — #1 대상
+| 파일 | 원본 행 | 완료 후 행 | 상태 |
+|------|--------|-----------|------|
+| `utils/device.py` | 341 | 475 | ✅ |
+| `utils/logger_utils.py` | 256 | 352 | ✅ |
+| `utils/loader.py` | 239 | 379 | ✅ |
+| `utils/context.py` | 143 | 264 | ✅ |
+| `utils/example_utils.py` | 53 | 120 | ✅ |
+| `utils/random_utils.py` | 43 | 109 | ✅ |
+| `utils/__init__.py` | 1 | 19 | ✅ |
 
-| 파일 | 라인 | 상태 |
-|------|------|------|
-| `config.py` | 287 | ⬜ |
-| `llm.py` | 106 | ⬜ |
-| `sampling_params.py` | 67 | ⬜ |
-| `__init__.py` | 74 | ⬜ |
+### 루트 (4 files) — ✅ 전체 완료
 
-### tests/ (23 files, 4,909행), examples/ (10 files, ~1,601행) — 핵심 패키지 이후
+| 파일 | 원본 행 | 완료 후 행 | 상태 |
+|------|--------|-----------|------|
+| `config.py` | 287 | 495 | ✅ |
+| `llm.py` | 106 | 167 | ✅ |
+| `__init__.py` | 74 | 123 | ✅ |
 
-| 디렉토리 | 파일 | 라인 | 상태 |
-|---------|------|------|------|
-| `tests/` | 23 | 4,909 | ⬜ |
-| `examples/` + `examples.py` | 10 | ~1,601 | ⬜ |
+### tests/ (22 files) — ✅ 전체 완료
+
+| 파일 | 상태 |
+|------|------|
+| `tests/conftest.py` | ✅ |
+| `tests/run_tests.py` | ✅ |
+| `tests/test_block_manager.py` | ✅ |
+| `tests/test_config.py` | ✅ |
+| `tests/test_device.py` | ✅ |
+| `tests/test_integration.py` | ✅ |
+| `tests/test_linear.py` | ✅ |
+| `tests/test_llm.py` | ✅ |
+| `tests/test_llm_engine.py` | ✅ |
+| `tests/test_loaders.py` | ✅ |
+| `tests/test_model_runner.py` | ✅ |
+| `tests/test_npu_attention.py` | ✅ |
+| `tests/test_npu_backend.py` | ✅ |
+| `tests/test_page_attention.py` | ✅ |
+| `tests/test_qwen3_logit_match.py` | ✅ |
+| `tests/test_qwen3_npu.py` | ✅ |
+| `tests/test_rotary_embedding.py` | ✅ |
+| `tests/test_sampler.py` | ✅ |
+| `tests/test_sampling_config.py` | ✅ |
+| `tests/test_sampling_params.py` | ✅ |
+| `tests/test_scheduler.py` | ✅ |
+| `tests/test_sequence.py` | ✅ |
+
+### examples/ (9 files + examples.py) — ✅ 전체 완료
+
+| 파일 | 상태 |
+|------|------|
+| `examples.py` | ✅ |
+| `examples/batch_inference_example.py` | ✅ |
+| `examples/check_npu_graph.py` | ✅ |
+| `examples/cpu_inference_opt.py` | ✅ |
+| `examples/mp_event_demo.py` | ✅ |
+| `examples/npu_flash_attention_example.py` | ✅ |
+| `examples/npu_inference_example.py` | ✅ |
+| `examples/npu_tp_example.py` | ✅ |
+| `examples/sampling_params_example.py` | ✅ |
 
 ## 빌드 / 실행 방법
 
